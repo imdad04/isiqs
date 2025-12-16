@@ -1,0 +1,21 @@
+services:
+  3xui-shopbot:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '1488:1488'
+      - '5000:5000'
+    volumes:
+      - .:/app/project
+      - ./database.db:/app/database.db
+      - ./logs:/app/logs
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - ADMIN_USER_ID=${ADMIN_USER_ID}
+    container_name: 3xui-shopbot
+    networks:
+      - shopbot-network
+
+networks:
+  shopbot-network:
+    driver: bridge
